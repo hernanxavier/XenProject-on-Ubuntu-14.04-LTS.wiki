@@ -14,3 +14,15 @@ Antes de crear las particiones LVM debemos tener en cuenta cual es el espacio co
 - # fdisk -l
 - # df -h
 
+Deberemos inicializar LVM para que utilice un volumen físico (para el caso de este ejemplo usaremos sda5):
+ - # pvcreate /dev/sda5
+
+Ahora LVM tiene donde guardar sus sectores y crearemos un Volumen Group (vg) usando el volumen físico; a este volumen lo llamaremos `vg0`:
+
+- # vgcreate vg0 /dev/sda5
+
+
+
+
+
+

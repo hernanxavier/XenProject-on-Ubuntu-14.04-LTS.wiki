@@ -12,37 +12,24 @@ Para configurar nuestro dispositivo de red debemos editar el siguiente archivo:
 - # vim /etc/network/interfaces
 
 Podemos realizar configuraciones de red con DHCP o con direcciones estáticas; para esto podremos tener el siguiente contenido en el archivo mencionado:
+<blockquote>
+#This file describes the network interfaces available on your system # and how to activate them. For more  information, see interfaces(5).<br />
+#The loopback network interface <br />
+    auto lo<br />
+    iface lo inet loopback<br />
+#The primary network interface<br />
+     auto eth0<br />
 
-.#This file describes the network interfaces available on your system # and how to activate them. For more  information, see interfaces(5).
-  
-.#The loopback network interface
-
-     auto lo
-
-     iface lo inet loopback
-
-.#The primary network interface
-
-     auto eth0
-
-.#DHCP not needed 
-
-.#iface eth0 inet dhcp 
-
-     iface eth0 inet static 
-
-     address 192.168.10.15 
-
-     netmask 255.255.255.0 
-
-     network 192.168.10.0 
-
-     broadcast 192.168.10.255 
-
-     gateway 192.168.10.1 
-
-     dns-nameservers 8.8.8.8 8.8.4.4
-
+#DHCP not needed<br /> 
+#iface eth0 inet dhcp<br /> 
+     iface eth0 inet static <br />
+     address 192.168.10.15 <br />
+     netmask 255.255.255.0 <br />
+     network 192.168.10.0 <br />
+     broadcast 192.168.10.255 <br />
+     gateway 192.168.10.1 <br />
+     dns-nameservers 8.8.8.8 8.8.4.4 <br />
+</blockquote>
 
 Guardarmos y ahora iremos a editar resolv.conf:
 
@@ -88,6 +75,5 @@ Para la instalación debemos ejecutar:
 - > # apt-get install xorg gnome-core gnome-system-tools gnome-app-install
 Luego de instalado estos paquetes reiniciar el equipo
 - > # sudo reboot
-
 
 

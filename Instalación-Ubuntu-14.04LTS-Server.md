@@ -8,17 +8,17 @@ Deberemos instalar Ubuntu server como el sistema operativo host, para esto reali
 
 ## CONFIGRACIÓN DE LAS INTERFACES DE RED
 Para configurar nuestro dispositivo de red debemos editar el siguiente archivo:
-- > # vim /etc/network/interfaces
+-> # vim /etc/network/interfaces
 Podemos realizar configuraciones de red con DHCP o con direcciones estáticas; para esto podremos tener el siguiente contenido en el archivo mencionado:
 
-- # This file describes the network interfaces available on your system # and how to activate them. For more  information, see interfaces(5).  
-- # The loopback network interface 
+-> # This file describes the network interfaces available on your system # and how to activate them. For more  information, see interfaces(5).  
+-> # The loopback network interface 
      auto lo 
      iface lo inet loopback
-- # The primary network interface 
+-> # The primary network interface 
      auto eth0
-- # DHCP not needed 
-- # iface eth0 inet dhcp 
+-> # DHCP not needed 
+-> # iface eth0 inet dhcp 
      iface eth0 inet static 
      address 192.168.10.15 
      netmask 255.255.255.0 

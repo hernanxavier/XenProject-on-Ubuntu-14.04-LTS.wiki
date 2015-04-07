@@ -11,8 +11,8 @@ Para configurar nuestro dispositivo de red debemos editar el siguiente archivo:
 - > # vim /etc/network/interfaces
 Podemos realizar configuraciones de red con DHCP o con direcciones estáticas; para esto podremos tener el siguiente contenido en el archivo mencionado:
 
-# This file describes the network interfaces available on your system # and how to activate them. For more information, see interfaces(5).  
-# The loopback network interface 
+ # This file describes the network interfaces available on your system # and how to activate them. For more  information, see interfaces(5).  
+ # The loopback network interface 
      auto lo 
      iface lo inet loopback
 # The primary network interface 

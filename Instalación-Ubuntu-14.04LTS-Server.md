@@ -8,46 +8,76 @@ Deberemos instalar Ubuntu server como el sistema operativo host, para esto reali
 
 ## CONFIGRACIÓN DE LAS INTERFACES DE RED
 Para configurar nuestro dispositivo de red debemos editar el siguiente archivo:
--> # vim /etc/network/interfaces
+
+- # vim /etc/network/interfaces
+
 Podemos realizar configuraciones de red con DHCP o con direcciones estáticas; para esto podremos tener el siguiente contenido en el archivo mencionado:
 
--> # This file describes the network interfaces available on your system # and how to activate them. For more  information, see interfaces(5).  
--> # The loopback network interface 
-     auto lo 
+.#This file describes the network interfaces available on your system # and how to activate them. For more  information, see interfaces(5).
+  
+.#The loopback network interface
+
+     auto lo
+
      iface lo inet loopback
--> # The primary network interface 
+
+.#The primary network interface
+
      auto eth0
--> # DHCP not needed 
--> # iface eth0 inet dhcp 
+
+.#DHCP not needed 
+
+.#iface eth0 inet dhcp 
+
      iface eth0 inet static 
+
      address 192.168.10.15 
+
      netmask 255.255.255.0 
+
      network 192.168.10.0 
+
      broadcast 192.168.10.255 
+
      gateway 192.168.10.1 
+
      dns-nameservers 8.8.8.8 8.8.4.4
 
+
 Guardarmos y ahora iremos a editar resolv.conf:
+
 -> # sudo nano /etc/resolv.conf
+
 Le añadimos:
+
      nameserver 8.8.8.8 nameserver 8.8.4.4 search midominio.local
 
 Lo siguiente es añadir la IP fija al archivo hosts:
+
 -> # nano /etc/hosts
+
 Y le añadimos:
+
      192.168.10.15   vmtest01.midominio.local  vmtest01
 
 Reiniciamos la tarjeta de red:
+
 -> # ifdown eth0 && sudo ifup eth0
 
 Lo hacemos de esa forma ya que el Ubuntu 14.04 tiene un bug, no  funciona correctamente el servicio networking, para solucionarlo debemos hacer lo siguiente:
 
 -> # apt-get install git 
+
 -> # git clone https://github.com/metral/restore_networking.git 
+
 -> # cd restore_networking/ 
+
 -> # ./restore_networking.sh  
+
 -> # service networking restart
+
      networking stop/waiting
+
      networking start/running
 
 Fuente: https://itiramos.wordpress.com/2014/11/13/configurar-red-estatica-en-ubuntu-server-14-04-lts/
